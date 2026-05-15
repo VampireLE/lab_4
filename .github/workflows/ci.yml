@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Restore
+        run: dotnet restore Lab4.OrderSystem.slnx
+
+      - name: Build
+        run: dotnet build Lab4.OrderSystem.slnx --configuration Release --no-restore
+
+      - name: Test with coverage
+        run: >
+          dotnet test tests/Lab4.Tests/Lab4.Tests.csproj
+          --configuration Release
+          --no-build
+          --verbosity normal
+          /p:CollectCoverage=true
+          /p:CoverletOutput=./coverage/
+          /p:CoverletOutputFormat=cobertura
+
+      - name: Upload coverage artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage/
+
+      - name: ReportGenerator summary
+        run: |
+          dotnet tool install -g dotnet-reportgenerator-globaltool
+          reportgenerator \
+            -reports:./coverage/coverage.cobertura.xml \
+            -targetdir:./coverage/html \
+            -reporttypes:HtmlSummary
+        continue-on-error: true

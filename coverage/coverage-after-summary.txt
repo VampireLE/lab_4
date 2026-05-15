@@ -1,0 +1,18 @@
+Покрытие ПОСЛЕ модульных тестов (Lab4.Core)
+============================================
+Команда:
+  dotnet test tests/Lab4.Tests/Lab4.Tests.csproj -c Release ^
+    /p:CollectCoverage=true /p:CoverletOutput=../../coverage/ /p:CoverletOutputFormat=cobertura
+
+Результат coverlet (36 тестов, все пройдены):
+
++-----------+------+--------+--------+
+| Module    | Line | Branch | Method |
++-----------+------+--------+--------+
+| Lab4.Core | 100% | 100%   | 100%   |
++-----------+------+--------+--------+
+| Total     | 100% | 100%   | 100%   |
++-----------+------+--------+--------+
+
+HTML-отчёт: coverage/html/index.html
+Cobertura:  coverage/coverage.cobertura.xml

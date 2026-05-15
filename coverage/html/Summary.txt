@@ -1,0 +1,32 @@
+Summary
+  Generated on: 15.05.2026 - 17:23:00
+  Coverage date: 15.05.2026 - 17:22:47
+  Parser: Cobertura
+  Assemblies: 1
+  Classes: 10
+  Files: 10
+  Line coverage: 100%
+  Covered lines: 98
+  Uncovered lines: 0
+  Coverable lines: 98
+  Total lines: 259
+  Branch coverage: 100% (35 of 35)
+  Covered branches: 35
+  Total branches: 35
+  Method coverage: 100% (23 of 23)
+  Full method coverage: 100% (23 of 23)
+  Covered methods: 23
+  Fully covered methods: 23
+  Total methods: 23
+
+Lab4.Core                                             100%
+  Lab4.Core.Domain.Order                              100%
+  Lab4.Core.Domain.OrderItem                          100%
+  Lab4.Core.Exceptions.CurrencyConversionException    100%
+  Lab4.Core.Exceptions.OrderValidationException       100%
+  Lab4.Core.Infrastructure.ConsoleOrderAuditLogger    100%
+  Lab4.Core.Services.CurrencyConverter                100%
+  Lab4.Core.Services.DiscountCalculator               100%
+  Lab4.Core.Services.InMemoryExchangeRateProvider     100%
+  Lab4.Core.Services.OrderService                     100%
+  Lab4.Core.Services.OrderValidator                   100%

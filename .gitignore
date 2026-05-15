@@ -1,0 +1,7 @@
+bin/
+obj/
+TestResults/
+coverage/TestResults/
+.vs/
+*.user
+*.suo
